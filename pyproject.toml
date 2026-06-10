@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multi-agent-video-reasoning"
+version = "0.1.0"
+description = "Multi-agent evidence-guided reasoning pipeline for video multimodal question answering."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [
+  { name = "Project Maintainer" }
+]
+keywords = ["video-reasoning", "video-question-answering", "multimodal", "multi-agent", "grpo", "qwen2.5-vl"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "accelerate>=1.2.1",
+  "datasets>=3.2.0",
+  "deepspeed==0.15.4",
+  "einops>=0.8.0",
+  "huggingface-hub[cli]>=0.19.2,<1.0",
+  "nltk",
+  "numpy",
+  "packaging>=23.0",
+  "pandas",
+  "pillow",
+  "rouge-score",
+  "requests>=2.31.0",
+  "safetensors>=0.3.3",
+  "scikit-learn",
+  "sentencepiece>=0.1.99",
+  "torch>=2.5.1",
+  "tqdm",
+  "transformers>=4.48.0",
+  "trl==0.16.0",
+  "wandb>=0.19.1"
+]
+
+[project.optional-dependencies]
+video = ["decord", "opencv-python", "qwen-vl-utils", "torchvision"]
+data = ["openai>=1.0.0", "pillow-avif-plugin"]
+quality = ["black>=24.4.2", "flake8>=6.0.0", "isort>=5.12.0"]
+dev = [
+  "pytest",
+  "parameterized",
+  "black>=24.4.2",
+  "flake8>=6.0.0",
+  "isort>=5.12.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 119
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 119

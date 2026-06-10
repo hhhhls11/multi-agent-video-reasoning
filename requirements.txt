@@ -1,0 +1,3 @@
+# Lightweight compatibility file for environments that still install from
+# requirements.txt. The canonical dependency list lives in pyproject.toml.
+-e ".[video,data]"
